@@ -77,7 +77,7 @@ export class ComboboxDirective<T> implements ControlValueAccessor, OnDestroy {
   #onChange: (v: T | string | null) => void = () => {};
   #onTouched: () => void = () => {};
 
-  readonly #panelTemplate = contentChild.required<TemplateRef<unknown>>('appComboboxPanel');
+  protected readonly panelTemplate = contentChild.required<TemplateRef<unknown>>('appComboboxPanel');
   readonly #overlay = inject(Overlay);
   readonly #vcr = inject(ViewContainerRef);
 
@@ -308,7 +308,7 @@ export class ComboboxDirective<T> implements ControlValueAccessor, OnDestroy {
       this.#overlayRef.updateSize({ width: this.#inputEl.nativeElement.offsetWidth });
     }
 
-    const portal = new TemplatePortal(this.#panelTemplate(), this.#vcr);
+    const portal = new TemplatePortal(this.panelTemplate(), this.#vcr);
     this.#overlayRef.attach(portal);
   }
 
